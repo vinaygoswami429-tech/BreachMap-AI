@@ -1,0 +1,59 @@
+name: BreachMap IaC Security Scan
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "**.tf"
+      - "**.hcl"
+      - "**.json"
+      - "breachmap/**"
+      - "scripts/github_pr_scan.py"
+      - "requirements.txt"
+      - ".github/workflows/breachmap-pr-scan.yml"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: breachmap-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Scan changed infrastructure files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # pull_request_target is used only because a PR comment needs write access.
+      # Only the trusted base revision is checked out; PR blobs are read as data.
+      - name: Check out trusted base revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install scanner dependencies
+        run: python -m pip install --disable-pip-version-check python-hcl2 requests
+
+      - name: Fetch pull-request Git objects as data
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr/${PR_NUMBER}"
+
+      - name: Scan changed IaC files and post report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python scripts/github_pr_scan.py

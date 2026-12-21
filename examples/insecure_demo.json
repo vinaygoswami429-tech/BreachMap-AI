@@ -1,0 +1,8 @@
+{
+  "resources": [
+    {"type": "aws_s3_bucket_acl", "name": "uploads", "acl": "public-read"},
+    {"type": "aws_security_group", "name": "web", "ingress": [{"cidr_blocks": ["0.0.0.0/0"]}]},
+    {"type": "aws_db_instance", "name": "demo", "publicly_accessible": true, "storage_encrypted": false},
+    {"type": "aws_ebs_volume", "name": "data", "encrypted": false}
+  ]
+}

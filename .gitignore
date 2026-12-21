@@ -1,0 +1,23 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.coverage
+.env
+*.py[cod]
+*.pdf
+.scan-results/
+# Secrets and credentials
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+app_backup.py
+breachmap_backup/
