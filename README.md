@@ -1,10 +1,10 @@
 🛡️ BreachMap AI
 
-Cloud Security Scanner | Attack Path Intelligence | Automated Remediation Guidance
+Cloud Security Scanner | Attack Path Intelligence | Remediation Guidance
 
 Don't just detect cloud weaknesses. Understand potential attack paths, prioritize risks, and verify remediation.
 
-BreachMap AI is a Python-based cloud security assessment platform that helps identify infrastructure misconfigurations, understand potential security attack paths, prioritize risks, and generate remediation recommendations through an interactive dashboard.
+BreachMap AI is a Python-based cloud security assessment platform designed to identify infrastructure misconfigurations, analyze potential attack paths, prioritize security risks, and provide actionable remediation guidance through an interactive dashboard.
 
 ---
 
@@ -37,8 +37,8 @@ BreachMap AI is a Python-based cloud security assessment platform that helps ide
 4. AI Security Analyst
 
 - Explains detected security issues.
-- Provides offline rule-based explanations.
-- Supports optional OpenAI-powered analysis.
+- Provides deterministic offline, rule-based analysis.
+- Supports optional OpenAI-powered explanations.
 
 5. AI Fix Generator
 
@@ -49,9 +49,9 @@ BreachMap AI is a Python-based cloud security assessment platform that helps ide
 
 6. Before/After Fix Verification
 
-- Compares baseline and updated scans.
+- Compares baseline and updated configurations.
 - Identifies resolved findings.
-- Detects remaining issues.
+- Detects remaining security issues.
 - Reports newly introduced findings.
 
 7. Risk Prioritization Engine
@@ -68,10 +68,12 @@ BreachMap AI is a Python-based cloud security assessment platform that helps ide
 
 9. GitHub Pull Request Integration
 
-- GitHub Actions workflow for infrastructure file changes.
-- Automated security scanning.
-- Pull request findings comments.
-- Configurable failure on critical/high findings.
+- Includes a GitHub Actions workflow for infrastructure file changes.
+- Includes an automated scanning script.
+- Designed to report security findings in pull requests.
+- Supports configurable failure thresholds for critical/high findings.
+
+Hosted GitHub workflow behavior and repository permissions require separate verification.
 
 ---
 
@@ -113,11 +115,13 @@ Windows PowerShell:
 
 .venv\Scripts\Activate.ps1
 
-If PowerShell blocks activation, run:
+If PowerShell blocks activation:
 
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
-Then activate again.
+Then activate again:
+
+.venv\Scripts\Activate.ps1
 
 macOS / Linux:
 
@@ -126,7 +130,6 @@ source .venv/bin/activate
 4. Install dependencies
 
 python -m pip install --upgrade pip
-
 python -m pip install -r requirements.txt
 
 5. Launch the dashboard
@@ -169,14 +172,14 @@ Recommended permissions include:
 - RDS instance inspection.
 - CloudTrail inspection.
 
-Security recommendations:
+Security Recommendations
 
 - Use a dedicated read-only IAM identity.
 - Test against a sandbox AWS account.
 - Never commit AWS credentials or access keys to GitHub.
 - Never grant unnecessary administrative permissions.
 
-Live AWS scanning requires valid AWS credentials and appropriate permissions. Live AWS behavior must be verified separately.
+Note: Live AWS scanning requires valid AWS credentials and appropriate permissions. A successful local test suite does not establish that live AWS scanning has been verified.
 
 ---
 
@@ -197,18 +200,22 @@ Never commit ".env" or expose API credentials.
 
 🔄 GitHub Pull Request Integration
 
-The project includes a GitHub Actions workflow:
+The project includes:
 
-".github/workflows/breachmap-pr-scan.yml"
+.github/workflows/breachmap-pr-scan.yml
 
-Its intended capabilities include:
+It also includes:
+
+scripts/github_pr_scan.py
+
+The integration is designed for:
 
 - Scanning changed infrastructure files.
 - Detecting security misconfigurations.
-- Posting findings as pull request comments.
-- Failing checks for configured critical/high findings.
+- Reporting findings in pull requests.
+- Applying configurable critical/high severity failure thresholds.
 
-Repository-level workflow execution and permissions should be verified separately.
+Repository-level execution, permissions, and pull request commenting should be verified separately before relying on the workflow.
 
 ---
 
@@ -220,7 +227,7 @@ Repository-level workflow execution and permissions should be verified separatel
 4. Explore Attack Path Intelligence.
 5. Generate remediation proposals.
 6. Upload the corrected configuration.
-7. Compare before and after results.
+7. Compare before-and-after results.
 8. Download the PDF security report.
 
 ---
@@ -272,8 +279,7 @@ BreachMap-AI/
 - Risk scores are prioritization indicators, not breach probabilities.
 - AI-generated recommendations require human review.
 - Live AWS and hosted GitHub workflow behavior require separate verification.
-
-BreachMap AI is a hackathon MVP and is not a certified enterprise security product.
+- BreachMap AI is a hackathon MVP, not a certified enterprise security product.
 
 ---
 
@@ -285,16 +291,12 @@ Built with Python for cloud security awareness, infrastructure analysis, and pro
 
 ---
 
-👨‍💻 Project Repository
-
-GitHub: https://github.com/vinaygoswami429-tech/BreachMap-AI
+👨‍💻 Project Information
 
 Project: BreachMap AI
 
 Domain: Cloud Security | Cybersecurity | Risk Intelligence
 
----
+Repository: "BreachMap AI on GitHub" (https://github.com/vinaygoswami429-tech/BreachMap-AI)
 
-Built with Python and a focus on practical cloud security.
-
-
+Built with: Python
